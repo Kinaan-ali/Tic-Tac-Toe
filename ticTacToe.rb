@@ -4,7 +4,7 @@ module TicTacToe
 
   class Game
     def initialize(player_1_class, player_2_class)
-      @board = Array.new(10)
+      @board = Array.new(9)
       @current_player = 0
       @p1_id = 0
       @p2_id = 1
@@ -15,12 +15,23 @@ module TicTacToe
       puts "----+-----+----"
       @board.each_with_index do |value, index|
         if (index + 1) % 3 == 0
-          print (index + 1).to_s
-          puts "\n"
-          print "----+-----+----"
-          puts "\n"
+          if value.nil?
+            print (index + 1).to_s
+            puts "\n"
+            print "----+-----+----"
+            puts "\n"
+          else
+            print value
+            puts "\n"
+            print "----+-----+----"
+            puts "\n"
+          end
         elsif index + 1 != 10
-          print " " + (index + 1).to_s + "  | "
+          if value.nil?
+            print " " + (index + 1).to_s + "  | "
+          else
+            print " " + value + "  | "
+          end
         end
       end
     end
@@ -38,9 +49,11 @@ module TicTacToe
         end
       end
     end
-    def board_full?
-      if !@board.include?(nil)
+    def in_range?(choice)
+      if choice < 0 || choice > 8
         return false
+      else
+        return true
       end
     end
     def switch_turns
@@ -50,39 +63,47 @@ module TicTacToe
         @current_player = 0
       end
     end
-    # player.choice
-    # if choice == x
-    # change number index in biard to that 
-    # get board
-    # while loop really, until one of those 3 cinditions is fulfilled: board_full? p1_won? p2_won?
     
     
     free_positions?
-    puts "Choose index: "
-    getBoard
-    p1Choice = gets.chomp.to_i - 1
-    puts "p2 choose: "
-    p2Choice = gets.chomp
-    @board[p1Choice] = "X"
-    @board.each {|value| puts value}
-
-
-    # while true do
-    #   if board_full? == false
-    #     break;
-    #   end
-    #   puts "Choose index: "
-    #   getBoard
-    #   p1Choice = gets.chomp
-    #   puts "p2 choose: "
-    #   p2Choice = gets.chomp
-    #   @board.map do |value, index|
-    #     puts value, index
-    #   end
-    # end
+    while true do
+      if !@board.include?(nil)
+        break;
+      end
+      puts "Choose index: "
+      getBoard
+      # implement a get choice method for both players
+      # while true
+      #   p1Choice = gets.chomp.to_i - 1
+      #   if in_range?(p1Choice) == true
+      #     break;
+      #   else
+      #     puts "Chosen space is outside of bounds, please choose a free space from the numbers shown on the board"
+      #   end
+      # end
+      player1 = Player.new
+      
+      # puts "p2 choose: "
+      # p2Choice = gets.chomp
+      
+      @board[player1.get_choice] = "X"
+      getBoard
+      print @board
+    end
   end
 
   class Player
+    def get_choice
+      while true
+        @player_choice = gets.chomp.to_i - 1
+        if in_range?(@player_choice) == true
+          break;
+        else
+          puts "Chosen space is invalid, please choose a free space from the numbers shown on the board"
+        end
+      end
+      return @player_choice
+    end
     
   end
 
